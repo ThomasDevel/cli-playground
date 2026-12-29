@@ -3,11 +3,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct {
+typedef struct Options Options;
+struct Options {
 	int cols;
 	int len;
 	char *input_file;
-} Options;
+};
 
 int parse_string_to_int(const char *str);
 bool parse_args(int argc, char *argv[], Options *options);
