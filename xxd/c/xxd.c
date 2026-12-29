@@ -19,22 +19,8 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-	// for (int i = 1; i < argc; i++)
-	// {
-	// 	if(argv[i][0] == '-')
-	// 	{
-	// 		char *flag = argv[i];
-	// 		if(i + 1 < argc && argv[i + 1][0] != '-') 
-	// 		{
-	// 			printf("Flag: %-15s | Value: %s\n", flag, argv[i +1]);
-	// 		}
-				
-	// 	}
-		
-	// }
-
 	printf("Flag: -c | -cols - Value: %s\n", options.cols);
-	printf("Flag: -l | -len - Value: %d\n", options.len);
+	printf("Flag: -l | -len  - Value: %d\n", options.len);
 
 	return EXIT_SUCCESS;
 }
@@ -46,6 +32,7 @@ bool parse_args(int argc, char *argv[], Options *options)
 		if(strcmp(argv[i], "-c") == 0 || strcmp(argv[i], "-cols") == 0)
 		{
 			options->cols = argv[++i];
+			continue;
 		}
 		if(strcmp(argv[i], "-l") == 0 || strcmp(argv[i], "-len") == 0)
 		{
@@ -53,6 +40,7 @@ bool parse_args(int argc, char *argv[], Options *options)
 			{
 				return false;
 			}
+			continue;
 		}
 	}
 
