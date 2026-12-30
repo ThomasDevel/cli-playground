@@ -2,9 +2,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 
 typedef struct Options Options;
 struct Options {
+
 	int cols;
 	int len;
 	char *input_file;
@@ -22,9 +24,46 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-	printf("Flag: -c     | -cols - Value: %d\n", options.cols);
-	printf("Flag: -l     | -len  - Value: %d\n", options.len);
-	printf("Flag: infile         - Value: %s\n", options.input_file);
+    FILE *input = fopen(options.input_file, "rb");
+    if(input == NULL)
+    {
+        fprintf(stderr, "Unable to open file: %s\n", options.input_file);
+        return 1;
+    }
+
+    unsigned char *buffer = malloc(options.len + 1);
+    if(buffer == NULL)
+    {
+        fprintf(stderr, "Memory allocation failed");
+        return 1;
+    }
+
+    int count = 0;
+    size_t bytes_read;
+    while(count < options.len && (bytes_read = fread(buffer, 1, options.cols, input)))
+    {
+        printf("%08x: ", count);
+        for(size_t i = 0; i < bytes_read; i++) 
+        {
+            if(!isprint(buffer[i])) 
+            {
+                buffer[i] = '.';
+            }
+            printf("%02x", buffer[i]);
+            if( i % 2 != 0)
+            {
+                putchar(' ');
+            }
+        }
+        putchar(' ');
+        buffer[bytes_read] = '\0';
+
+        printf("%s\n", buffer);
+        count+= options.cols;
+    }
+
+    free(buffer);
+    fclose(input);
 
 	return EXIT_SUCCESS;
 }
