@@ -18,7 +18,12 @@ int try_parse_int_option(int argc, char *argv[], int *i, const char *short_flag,
 
 int main(int argc, char *argv[])
 {
-	Options options = {0};
+	Options options = {
+        .cols = 16,
+        .len = -1,
+        .input_file = NULL
+    };
+    
     if(!parse_args(argc, argv, &options)) 
 	{
         return EXIT_FAILURE;
