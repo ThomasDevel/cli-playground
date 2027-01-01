@@ -46,7 +46,6 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    // Open file in binary mode, or fall back to stdin
     FILE *input = stdin;
     if (options.input_file != NULL && strcmp(options.input_file, "-") != 0) {
         input = fopen(options.input_file, "rb");
@@ -89,7 +88,6 @@ int main(int argc, char *argv[])
                 }
             }
 
-            // Pad short final row
             for (size_t i = row_len; i < options.cols; i++) {
                 printf("  ");
                 if (i % 2 == 1) {
@@ -99,7 +97,6 @@ int main(int argc, char *argv[])
 
             putchar(' ');
 
-            // ASCII column
             printf("\033[1;32m");
             for (size_t i = 0; i < row_len; i++) {
                 unsigned char c = buffer[offset + i];
