@@ -7,7 +7,7 @@ if errorlevel 1 exit /b 1
 if not exist ".\build" mkdir ".\build"
 pushd "%.\build" || exit /b 1
 
-cl.exe /nologo /W4 /Zi /TC /Fe:xxd.exe "..\xxd.c"
+cl.exe /nologo /W4 /D_CRT_SECURE_NO_WARNINGS /Zi /TC /Fe:xxd.exe "..\xxd.c"
 set "BUILD_RESULT=%ERRORLEVEL%"
 
 popd
